@@ -1,0 +1,7 @@
+[
+  "/tests/test_feature.py::test_loads_full_table_and_nested_section",
+  "/tests/test_feature.py::test_result_works_as_click_default_map",
+  "/tests/test_feature.py::test_missing_file_policy",
+  "/tests/test_feature.py::test_invalid_toml_is_wrapped",
+  "/tests/test_feature.py::test_missing_or_non_table_section_is_rejected"
+]

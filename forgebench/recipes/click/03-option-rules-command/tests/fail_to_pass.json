@@ -1,0 +1,7 @@
+[
+  "/tests/test_feature.py::test_mutually_exclusive_options_reject_both_orders",
+  "/tests/test_feature.py::test_required_one_of_accepts_either_option",
+  "/tests/test_feature.py::test_required_one_of_rejects_missing_group",
+  "/tests/test_feature.py::test_zero_counts_as_a_supplied_value",
+  "/tests/test_feature.py::test_unknown_rule_parameter_is_rejected"
+]

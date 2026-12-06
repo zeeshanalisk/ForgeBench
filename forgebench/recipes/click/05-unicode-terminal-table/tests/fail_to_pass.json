@@ -1,0 +1,7 @@
+[
+  "/tests/test_feature.py::test_basic_table_and_alignment",
+  "/tests/test_feature.py::test_ansi_codes_do_not_change_width_and_are_preserved",
+  "/tests/test_feature.py::test_wide_and_combining_characters_use_terminal_cells",
+  "/tests/test_feature.py::test_center_alignment_and_generator_rows",
+  "/tests/test_feature.py::test_invalid_shapes_and_alignment_are_rejected"
+]

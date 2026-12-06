@@ -1,0 +1,7 @@
+[
+  "/tests/test_feature.py::test_alias_dispatches_to_same_command",
+  "/tests/test_feature.py::test_aliases_do_not_duplicate_help_entries",
+  "/tests/test_feature.py::test_alias_collision_is_rejected",
+  "/tests/test_feature.py::test_duplicate_alias_is_rejected",
+  "/tests/test_feature.py::test_unknown_command_keeps_click_error_behavior"
+]

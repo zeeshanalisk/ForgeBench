@@ -1,0 +1,32 @@
+{
+  "01-keyvalue-paramtype": {
+    "file": "types.py",
+    "needle": "value.partition(\"=\")",
+    "replacement": "value.partition(\":\")",
+    "description": "split on colon instead of the required first equals sign"
+  },
+  "02-command-alias-group": {
+    "file": "aliases.py",
+    "needle": "canonical = self.aliases.get(cmd_name, cmd_name)",
+    "replacement": "canonical = cmd_name",
+    "description": "disable alias-to-canonical command resolution"
+  },
+  "03-option-rules-command": {
+    "file": "options.py",
+    "needle": "if len(active) > 1:",
+    "replacement": "if len(active) > 99:",
+    "description": "allow mutually-exclusive options to be supplied together"
+  },
+  "04-toml-default-map": {
+    "file": "config.py",
+    "needle": "    return data\n",
+    "replacement": "    return {}\n",
+    "description": "discard the TOML mapping rather than returning defaults"
+  },
+  "05-unicode-terminal-table": {
+    "file": "table.py",
+    "needle": "    return width\n",
+    "replacement": "    return 0\n",
+    "description": "report zero display width for every cell"
+  }
+}

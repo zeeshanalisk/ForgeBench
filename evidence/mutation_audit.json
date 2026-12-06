@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "mutations": [
+    {
+      "task": "01-keyvalue-paramtype",
+      "reference_passed": true,
+      "mutant_rejected": true,
+      "mutation": "split on colon instead of the required first equals sign",
+      "mutant_exit_code": 1,
+      "mutant_log": "SystemExit(2)>.exit_code\n\nbenchmarks/click/01-keyvalue-paramtype/tests/test_feature.py:39: AssertionError\n=========================== short test summary info ============================\nFAILED benchmarks/click/01-keyvalue-paramtype/tests/test_feature.py::test_first_equals_is_the_only_split - click.exceptions.BadParameter: expected KEY=VALUE with an equals sign\nFAILED benchmarks/click/01-keyvalue-paramtype/tests/test_feature.py::test_value_uses_click_type_conversion - click.exceptions.BadParameter: expected KEY=VALUE with an equals sign\nFAILED benchmarks/click/01-keyvalue-paramtype/tests/test_feature.py::test_lowercase_keys_is_opt_in - click.exceptions.BadParameter: expected KEY=VALUE with an equals sign\nFAILED benchmarks/click/01-keyvalue-paramtype/tests/test_feature.py::test_empty_value_policy - click.exceptions.BadParameter: expected KEY=VALUE with an equals sign\nFAILED benchmarks/click/01-keyvalue-paramtype/tests/test_feature.py::test_type_works_as_a_real_click_option - AssertionError: Usage: cli [OPTIONS]\n  Try 'cli --help' for help.\n  \n  Error: Invalid value for '--define': expected KEY=VALUE with an equals sign\n  \nassert 2 == 0\n +  where 2 = <Result SystemExit(2)>.exit_code\n"
+    },
+    {
+      "task": "02-command-alias-group",
+      "reference_passed": true,
+      "mutant_rejected": true,
+      "mutation": "disable alias-to-canonical command resolution",
+      "mutant_exit_code": 1,
+      "mutant_log": "F....                                                                    [100%]\n=================================== FAILURES ===================================\n____________________ test_alias_dispatches_to_same_command _____________________\n\n    def test_alias_dispatches_to_same_command():\n        command = _command()\n        group = AliasedGroup(\"root\", commands={\"deploy\": command}, aliases={\"deploy\": [\"d\", \"ship\"]})\n        runner = CliRunner()\n        canonical = runner.invoke(group, [\"deploy\"])\n        alias = runner.invoke(group, [\"ship\"])\n>       assert canonical.exit_code == alias.exit_code == 0\nE       assert 0 == 2\nE        +  where 0 = <Result okay>.exit_code\nE        +  and   2 = <Result SystemExit(2)>.exit_code\n\nbenchmarks/click/02-command-alias-group/tests/test_feature.py:20: AssertionError\n=========================== short test summary info ============================\nFAILED benchmarks/click/02-command-alias-group/tests/test_feature.py::test_alias_dispatches_to_same_command - assert 0 == 2\n +  where 0 = <Result okay>.exit_code\n +  and   2 = <Result SystemExit(2)>.exit_code\n"
+    },
+    {
+      "task": "03-option-rules-command",
+      "reference_passed": true,
+      "mutant_rejected": true,
+      "mutation": "allow mutually-exclusive options to be supplied together",
+      "mutant_exit_code": 1,
+      "mutant_log": "F....                                                                    [100%]\n=================================== FAILURES ===================================\n______________ test_mutually_exclusive_options_reject_both_orders ______________\n\n    def test_mutually_exclusive_options_reject_both_orders():\n        runner = CliRunner()\n        for args in ([\"--json\", \"--yaml\", \"--user\", \"a\"], [\"--yaml\", \"--json\", \"--user\", \"a\"]):\n            result = runner.invoke(_cli(), args)\n>           assert result.exit_code == 2\nE           assert 0 == 2\nE            +  where 0 = <Result okay>.exit_code\n\nbenchmarks/click/03-option-rules-command/tests/test_feature.py:22: AssertionError\n=========================== short test summary info ============================\nFAILED benchmarks/click/03-option-rules-command/tests/test_feature.py::test_mutually_exclusive_options_reject_both_orders - assert 0 == 2\n +  where 0 = <Result okay>.exit_code\n"
+    },
+    {
+      "task": "04-toml-default-map",
+      "reference_passed": true,
+      "mutant_rejected": true,
+      "mutation": "discard the TOML mapping rather than returning defaults",
+      "mutant_exit_code": 1,
+      "mutant_log": ", type=int, default=1)\n        def cli(count):\n            click.echo(str(count))\n        ctx = click.Context(cli, default_map=load_toml_defaults(path, section=\"run\"))\n        result = CliRunner().invoke(cli, [], obj=None, catch_exceptions=False, standalone_mode=False, parent=ctx)\n        # Direct Context construction is an API-level check; invoke the command with a context map too.\n>       assert ctx.default_map == {\"count\": 4}\nE       AssertionError: assert {} == {'count': 4}\nE         \nE         Right contains 1 more item:\nE         {'count': 4}\nE         \nE         Full diff:\nE         + {}\nE         - {\nE         -     'count': 4,\nE         - }\n\nbenchmarks/click/04-toml-default-map/tests/test_feature.py:25: AssertionError\n=========================== short test summary info ============================\nFAILED benchmarks/click/04-toml-default-map/tests/test_feature.py::test_loads_full_table_and_nested_section - KeyError: 'deploy'\nFAILED benchmarks/click/04-toml-default-map/tests/test_feature.py::test_result_works_as_click_default_map - AssertionError: assert {} == {'count': 4}\n  \n  Right contains 1 more item:\n  {'count': 4}\n  \n  Full diff:\n  + {}\n  - {\n  -     'count': 4,\n  - }\n"
+    },
+    {
+      "task": "05-unicode-terminal-table",
+      "reference_passed": true,
+      "mutant_rejected": true,
+      "mutation": "report zero display width for every cell",
+      "mutant_exit_code": 1,
+      "mutant_log": "st_center_alignment_and_generator_rows():\n        rows = ((x, \"x\") for x in [\"a\", \"bbb\"])\n        rendered = render_table([\"Item\", \"Mark\"], rows, alignments=[\"center\", \"center\"])\n>       assert \" a \" in rendered\nE       AssertionError: assert ' a ' in 'Item  Mark\\n+\\na  x\\nbbb  x'\n\nbenchmarks/click/05-unicode-terminal-table/tests/test_feature.py:30: AssertionError\n=========================== short test summary info ============================\nFAILED benchmarks/click/05-unicode-terminal-table/tests/test_feature.py::test_basic_table_and_alignment - AssertionError: assert '+' == '----+-----'\n  \n  - ----+-----\n  + +\nFAILED benchmarks/click/05-unicode-terminal-table/tests/test_feature.py::test_ansi_codes_do_not_change_width_and_are_preserved - AssertionError: assert 0 == 3\n +  where 0 = display_width('\\x1b[31mred\\x1b[0m')\nFAILED benchmarks/click/05-unicode-terminal-table/tests/test_feature.py::test_wide_and_combining_characters_use_terminal_cells - AssertionError: assert 0 == 2\n +  where 0 = display_width('\u754c')\nFAILED benchmarks/click/05-unicode-terminal-table/tests/test_feature.py::test_center_alignment_and_generator_rows - AssertionError: assert ' a ' in 'Item  Mark\\n+\\na  x\\nbbb  x'\n"
+    }
+  ]
+}

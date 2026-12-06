@@ -1,0 +1,19 @@
+[agent]
+timeout_sec = 900
+
+[environment]
+build_timeout_sec = 900
+cpus = 2
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 300
+environment_mode = "separate"
+
+[metadata]
+author_name = "ForgeBench"
+category = "software_engineering"
+difficulty = "medium"
+source_repository = "__REPOSITORY__"
+base_commit = "__BASE_COMMIT__"
+license = "__LICENSE__"

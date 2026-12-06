@@ -1,0 +1,5 @@
+[
+  "/app/click/tests/test_basic.py",
+  "/app/click/tests/test_commands.py",
+  "/app/click/tests/test_types.py"
+]

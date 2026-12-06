@@ -1,0 +1,102 @@
+{
+  "factory": "ForgeBench",
+  "factory_version": "1.0.0",
+  "repository": "https://github.com/pallets/click.git",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "license": "BSD-3-Clause",
+  "generated_at_utc": "2026-12-06T18:51:45.669299+00:00",
+  "verification_status": "repository_preflight_not_run",
+  "analysis": null,
+  "tasks": [
+    {
+      "id": "01-keyvalue-paramtype",
+      "title": "Typed KEY=VALUE parameter",
+      "behavior_family": "parameter-parsing",
+      "behavior_signature": "paramtype:key-value:first-delimiter:typed-value",
+      "files": {
+        "LICENSE.md": "6eff1237e292592283160aff4fa825d6385aa414b0d0181d9e8161b697ea7b31",
+        "environment/Dockerfile": "22df1459ec8ae84c7452b40c7c77530778bf04b3a70517ee6e1a513f90bc122e",
+        "instruction.md": "b2adac1e7e05d630d9d4b447e8720e75d8a4d238903b696f03315770ac54c50f",
+        "solution/solve.sh": "95589031a36a5c550bc35ec583591857e5f1922a5738c12ca8eb2ba3e34e9055",
+        "solution/types.py": "42bd12505fa86bfe100078540ac3b853d89df3a7ee01102ef86595d4936253cf",
+        "task.toml": "c62c1c0a7571327b050c36f597e77c7ad3e0593d9e97263ef171c7218acaae7e",
+        "tests/fail_to_pass.json": "c4c7262857abc03a01c1016952872e0265f5ceb8aee128b322a6ea921d176b97",
+        "tests/pass_to_pass.json": "7b2091b48ab1eab3c22544769300384685054d69839636cdcdad0130d46eef44",
+        "tests/test.sh": "1dcd36508f0f64ab906a15af9ed1003b801dd87e627c33be6ec254808a83d40a",
+        "tests/test_feature.py": "1f78258e93a0a877685313878f9b71a5bdfcb3c46bc07677a42d940764e92403"
+      }
+    },
+    {
+      "id": "02-command-alias-group",
+      "title": "Command aliases with canonical help",
+      "behavior_family": "command-routing",
+      "behavior_signature": "group:aliases:canonical-help:collision-validation",
+      "files": {
+        "LICENSE.md": "6eff1237e292592283160aff4fa825d6385aa414b0d0181d9e8161b697ea7b31",
+        "environment/Dockerfile": "22df1459ec8ae84c7452b40c7c77530778bf04b3a70517ee6e1a513f90bc122e",
+        "instruction.md": "6e52677b34317b7719f8c8e7a5c67e423777a6891c8a39baa38ed41b35af1ea0",
+        "solution/aliases.py": "836190e99ccabaab29b1805146cf289735fee00d3c4707bab03b2844b5b1f7b0",
+        "solution/solve.sh": "f191567c6e1996aeceae07c6f6f07d28488331ce8a3aa9655fe9e992c835e7df",
+        "task.toml": "c62c1c0a7571327b050c36f597e77c7ad3e0593d9e97263ef171c7218acaae7e",
+        "tests/fail_to_pass.json": "d38f09ba6f09d3b1133d688e2d2381af82122576ff8f4b17397708897b5e1a8d",
+        "tests/pass_to_pass.json": "7b2091b48ab1eab3c22544769300384685054d69839636cdcdad0130d46eef44",
+        "tests/test.sh": "1dcd36508f0f64ab906a15af9ed1003b801dd87e627c33be6ec254808a83d40a",
+        "tests/test_feature.py": "9124004d5ee0578b01b89c2ec757900130f5fe055f8286e97572e46acc4fab86"
+      }
+    },
+    {
+      "id": "03-option-rules-command",
+      "title": "Cross-option constraints after parsing",
+      "behavior_family": "argument-interaction",
+      "behavior_signature": "command:post-parse:exclusive-and-required-groups",
+      "files": {
+        "LICENSE.md": "6eff1237e292592283160aff4fa825d6385aa414b0d0181d9e8161b697ea7b31",
+        "environment/Dockerfile": "22df1459ec8ae84c7452b40c7c77530778bf04b3a70517ee6e1a513f90bc122e",
+        "instruction.md": "b01b62965841fd13a7cd387f8c7bab3330b52272c6d3a6248108243913c3e30b",
+        "solution/options.py": "ac9ae38847bc76ceb7d526add6ac45d1866b73a32d9394cb2fc3904e070d8601",
+        "solution/solve.sh": "618cc0d21d49ea58474383e22b3c8f02e9b1952393f2c48c7d7fefa1cbde2c31",
+        "task.toml": "c62c1c0a7571327b050c36f597e77c7ad3e0593d9e97263ef171c7218acaae7e",
+        "tests/fail_to_pass.json": "e49336026a7afb14a0765981be147409f40fb611e42ea42c8a68d3eb4e1b72a0",
+        "tests/pass_to_pass.json": "7b2091b48ab1eab3c22544769300384685054d69839636cdcdad0130d46eef44",
+        "tests/test.sh": "1dcd36508f0f64ab906a15af9ed1003b801dd87e627c33be6ec254808a83d40a",
+        "tests/test_feature.py": "3ff5abc8fb36f6f2af02a7972ef6a650b104ce3cba5b751ed7665fb1c7e11661"
+      }
+    },
+    {
+      "id": "04-toml-default-map",
+      "title": "TOML-backed Context default maps",
+      "behavior_family": "configuration",
+      "behavior_signature": "context:toml:section-path:default-map",
+      "files": {
+        "LICENSE.md": "6eff1237e292592283160aff4fa825d6385aa414b0d0181d9e8161b697ea7b31",
+        "environment/Dockerfile": "22df1459ec8ae84c7452b40c7c77530778bf04b3a70517ee6e1a513f90bc122e",
+        "instruction.md": "683027aff534015bbdd3c87fcada1f8f129cba111fec9c88c26d2c0609b136c9",
+        "solution/config.py": "baa6faee8214cffa200e2f14277bf4bfad19762df1c9da8ab3afdca60a3da66a",
+        "solution/solve.sh": "98c9954072f716197226cde3c05e3ca611cfe063ec05624b8e165c4b3c5b2329",
+        "task.toml": "c62c1c0a7571327b050c36f597e77c7ad3e0593d9e97263ef171c7218acaae7e",
+        "tests/fail_to_pass.json": "04e08d9ab1204645dcfc4b045cca37c00898126b43c6b8dde8868017b6a588b0",
+        "tests/pass_to_pass.json": "7b2091b48ab1eab3c22544769300384685054d69839636cdcdad0130d46eef44",
+        "tests/test.sh": "1dcd36508f0f64ab906a15af9ed1003b801dd87e627c33be6ec254808a83d40a",
+        "tests/test_feature.py": "7da8c1d1e4948b9f66544f09ea6f05da272db87a19b5ce6f992de66401eb294a"
+      }
+    },
+    {
+      "id": "05-unicode-terminal-table",
+      "title": "ANSI- and Unicode-aware table rendering",
+      "behavior_family": "terminal-output",
+      "behavior_signature": "presentation:ansi-width:east-asian-alignment",
+      "files": {
+        "LICENSE.md": "6eff1237e292592283160aff4fa825d6385aa414b0d0181d9e8161b697ea7b31",
+        "environment/Dockerfile": "22df1459ec8ae84c7452b40c7c77530778bf04b3a70517ee6e1a513f90bc122e",
+        "instruction.md": "e94ea441719bfe71943b5d36c4228443dbb8630623178eaea3e5ffdae9dd55a9",
+        "solution/solve.sh": "6d7403b3a0dfa75641488b8f03ead43e96f5a0bd0020f3686991dc437c6856ca",
+        "solution/table.py": "6f588858bca2600e7e922e49280c3c645e6df56e3667e8945461cc2089f54504",
+        "task.toml": "c62c1c0a7571327b050c36f597e77c7ad3e0593d9e97263ef171c7218acaae7e",
+        "tests/fail_to_pass.json": "de5f2d73d4314c59dac07f91660fc9315f0968710bd7397d92e0b3db53fd1a3c",
+        "tests/pass_to_pass.json": "7b2091b48ab1eab3c22544769300384685054d69839636cdcdad0130d46eef44",
+        "tests/test.sh": "1dcd36508f0f64ab906a15af9ed1003b801dd87e627c33be6ec254808a83d40a",
+        "tests/test_feature.py": "cf3cec0be682521b329ae3da4a740e583798ca2f819e3150e3dc600d7faf0912"
+      }
+    }
+  ]
+}

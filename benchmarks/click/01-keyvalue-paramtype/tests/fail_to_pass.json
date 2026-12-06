@@ -1,0 +1,8 @@
+[
+  "/tests/test_feature.py::test_first_equals_is_the_only_split",
+  "/tests/test_feature.py::test_value_uses_click_type_conversion",
+  "/tests/test_feature.py::test_lowercase_keys_is_opt_in",
+  "/tests/test_feature.py::test_empty_value_policy",
+  "/tests/test_feature.py::test_key_and_delimiter_are_validated",
+  "/tests/test_feature.py::test_type_works_as_a_real_click_option"
+]

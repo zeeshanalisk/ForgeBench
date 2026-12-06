@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forgebench"
+version = "1.0.0"
+description = "A commit-pinned, proof-carrying factory for Harbor coding tasks."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["click>=8.1", "pytest>=8.0"]
+license = {text = "MIT"}
+authors = [{name = "ForgeBench team"}]
+
+[project.scripts]
+forgebench = "forgebench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["forgebench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
